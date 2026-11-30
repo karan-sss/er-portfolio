@@ -12,6 +12,8 @@ interface Tech {
 
 export const tech = {
   Java: { icon: "openjdk" },
+  Go: { icon: "go" },
+  Rust: { icon: "rust" },
   "Spring Boot": { icon: "springboot" },
   Hibernate: { icon: "hibernate" },
   "Apache Camel": { mark: "Ca", color: "E97826" },
@@ -93,14 +95,15 @@ export const profile = {
 };
 
 export const stack: { group: string; items: TechName[] }[] = [
-  { group: "Backend", items: ["Java", "Spring Boot", "Hibernate", "Apache Camel", "Camunda", "Node.js"] },
+  { group: "Languages", items: ["Java", "TypeScript", "Go", "Rust"] },
+  { group: "Backend", items: ["Spring Boot", "Hibernate", "Apache Camel", "Camunda", "Node.js"] },
   { group: "Data & messaging", items: ["Kafka", "RabbitMQ", "PostgreSQL", "Elasticsearch", "Redis", "MongoDB"] },
   { group: "Platform", items: ["Kubernetes", "OpenShift", "Docker", "AWS", "Google Cloud", "DigitalOcean", "Terraform"] },
   { group: "CI/CD & GitOps", items: ["Argo CD", "Tekton", "Octopus Deploy", "Jenkins", "GitHub Actions"] },
 ];
 
 export const alsoUsed =
-  "Angular, React, TypeScript, Python, Selenium, JMeter, Locust, OIDC / JWT, Linux. " +
+  "Angular, React, Python, Selenium, JMeter, Locust, OIDC / JWT, Linux. " +
   "Learning offensive security on Hack The Box.";
 
 export const approach: { title: string; body: string }[] = [
