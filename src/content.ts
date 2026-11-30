@@ -33,6 +33,9 @@ export const tech = {
   Terraform: { icon: "terraform" },
   Jenkins: { icon: "jenkins" },
   "GitHub Actions": { icon: "githubactions" },
+  "Argo CD": { icon: "argo" },
+  Tekton: { icon: "tekton" },
+  "Octopus Deploy": { icon: "octopusdeploy" },
   Cloudflare: { icon: "cloudflare" },
   Tailscale: { icon: "tailscale" },
   Grafana: { icon: "grafana" },
@@ -75,7 +78,7 @@ export const profile = {
     "7+ years architecting mission-critical distributed systems, event-driven pipelines, and cloud infrastructure. " +
     "Embedded on-site with enterprise stakeholders in Zurich, taking ambiguous business problems from whiteboard to load-tested production.",
   location: "Zurich, Switzerland",
-  email: "shetekaran50@gmail.com",
+  email: "karan.dev@karan-s.com",
   // Public one-page CV (built in the private resume repo: npm run publish:web).
   cv: "/cv/karan-shete-cv.pdf",
   links: {
@@ -92,7 +95,8 @@ export const profile = {
 export const stack: { group: string; items: TechName[] }[] = [
   { group: "Backend", items: ["Java", "Spring Boot", "Hibernate", "Apache Camel", "Camunda", "Node.js"] },
   { group: "Data & messaging", items: ["Kafka", "RabbitMQ", "PostgreSQL", "Elasticsearch", "Redis", "MongoDB"] },
-  { group: "Platform", items: ["Kubernetes", "OpenShift", "Docker", "AWS", "Google Cloud", "DigitalOcean", "Terraform", "Jenkins", "GitHub Actions"] },
+  { group: "Platform", items: ["Kubernetes", "OpenShift", "Docker", "AWS", "Google Cloud", "DigitalOcean", "Terraform"] },
+  { group: "CI/CD & GitOps", items: ["Argo CD", "Tekton", "Octopus Deploy", "Jenkins", "GitHub Actions"] },
 ];
 
 export const alsoUsed =
