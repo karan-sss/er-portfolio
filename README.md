@@ -2,7 +2,7 @@
 
 Karan's engineering portfolio, live at **https://karan-s.com**.
 
-A static page built with Vite + TypeScript and served by an unprivileged nginx container. It runs on the
+A static page built with Vite + TypeScript and served by a non-root nginx container. It runs on the
 self-hosted platform described in [project-infra](https://github.com/karan-sss/project-infra).
 
 ## How it ships
@@ -27,7 +27,7 @@ The deploy itself is project-infra's reusable workflow
 | `index.html`, `src/styles.css`, `src/main.ts` | Page shell, styles, theme toggle |
 | `public/` | Copied as-is (favicon, robots.txt, pre-paint theme script) |
 | `nginx.conf` | nginx on port 8080, `/healthz`, no server tokens |
-| `Dockerfile` | Node build stage → `nginx-unprivileged` (uid 101); both pinned by digest |
+| `Dockerfile` | Node build stage → official `nginx`, run as uid 101; both pinned by digest |
 | `deploy/compose.yaml` | Runtime policy: read-only, `cap_drop: ALL`, 32 MB, no published ports |
 
 ## Local preview
