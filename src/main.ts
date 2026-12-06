@@ -11,8 +11,13 @@ function current(): Theme {
   return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-function label() {
-  if (toggle) toggle.textContent = current() === "dark" ? "light" : "dark";
+function syncThemeUI() {
+  const isDark = current() === "dark";
+  if (toggle) {
+    toggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    toggle.setAttribute("aria-pressed", String(isDark));
+    toggle.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+  }
 }
 
 toggle?.addEventListener("click", () => {
@@ -23,10 +28,10 @@ toggle?.addEventListener("click", () => {
   } catch {
     // Storage blocked (private mode): the choice lasts for this page view only.
   }
-  label();
+  syncThemeUI();
 });
 
-label();
+syncThemeUI();
 
 const year = document.getElementById("year");
 if (year) year.textContent = String(new Date().getFullYear());
