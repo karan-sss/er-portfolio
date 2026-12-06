@@ -261,17 +261,6 @@ svg.ui { width: 16px; height: 16px; flex: none; }
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55);
   overflow: hidden;
 }
-.topo-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 9px 12px; border-bottom: 1px solid var(--glass-border);
-  font-size: .7rem; color: var(--muted);
-  background: var(--glass-2);
-}
-.topo-lights { display: inline-flex; gap: 5px; }
-.topo-lights i { display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
-.topo-lights i:first-child { background: color-mix(in srgb, var(--accent) 70%, var(--line)); }
-.topo-lights i:nth-child(2) { background: color-mix(in srgb, var(--accent-2) 65%, var(--line)); }
-.topo-badge { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); }
 
 .topo-svg { display: block; width: 100%; height: auto; }
 .topo-svg .d-grid-dot { fill: var(--dot); opacity: .75; }
