@@ -28,9 +28,9 @@ RUN sed -i -e '/^user /d' -e 's,^pid .*,pid /tmp/nginx.pid;,' \
       -e '/^http {/a\    client_body_temp_path /tmp/client_temp;\n    proxy_temp_path /tmp/proxy_temp;\n    fastcgi_temp_path /tmp/fastcgi_temp;\n    uwsgi_temp_path /tmp/uwsgi_temp;\n    scgi_temp_path /tmp/scgi_temp;' \
       /etc/nginx/nginx.conf
 
-# Pull Alpine security fixes the pinned base has not shipped yet (zlib
-# CVE-2026-4738 at the time of writing). A no-op once upstream rebuilds.
-RUN apk upgrade --no-cache zlib
+# Pull Alpine security fixes the pinned base has not shipped yet (e.g. openssl,
+# busybox, zlib CVEs). A no-op once upstream rebuilds.
+RUN apk upgrade --no-cache
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build --chown=101:101 /app/dist/ /usr/share/nginx/html/
