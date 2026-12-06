@@ -14,6 +14,7 @@ export const tech = {
   Java: { icon: "openjdk" },
   Go: { icon: "go" },
   Rust: { icon: "rust" },
+  Python: { icon: "python" },
   "Spring Boot": { icon: "springboot" },
   Hibernate: { icon: "hibernate" },
   "Apache Camel": { mark: "Ca", color: "E97826" },
@@ -47,7 +48,9 @@ export const tech = {
   Locust: { icon: "locust" },
   Selenium: { icon: "selenium" },
   Angular: { icon: "angular" },
+  React: { icon: "react" },
   TypeScript: { icon: "typescript" },
+  Linux: { icon: "linux" },
   Razorpay: { icon: "razorpay" },
   Discord: { icon: "discord" },
 } satisfies Record<string, Tech>;
@@ -64,6 +67,7 @@ export interface Work {
   links?: { label: string; href: string }[];
   wide?: boolean; // spans the full row
   id?: string; // anchor target
+  diagram?: "platform" | "esports"; // inline architecture visual
 }
 
 export interface Role {
@@ -95,16 +99,15 @@ export const profile = {
 };
 
 export const stack: { group: string; items: TechName[] }[] = [
-  { group: "Languages", items: ["Java", "TypeScript", "Go", "Rust"] },
+  { group: "Languages", items: ["Java", "TypeScript", "Go", "Rust", "Python"] },
   { group: "Backend", items: ["Spring Boot", "Hibernate", "Apache Camel", "Camunda", "Node.js"] },
   { group: "Data & messaging", items: ["Kafka", "RabbitMQ", "PostgreSQL", "Elasticsearch", "Redis", "MongoDB"] },
   { group: "Platform", items: ["Kubernetes", "OpenShift", "Docker", "AWS", "Google Cloud", "DigitalOcean", "Terraform"] },
   { group: "CI/CD & GitOps", items: ["Argo CD", "Tekton", "Octopus Deploy", "Jenkins", "GitHub Actions"] },
+  { group: "Security, testing & web", items: ["OpenID Connect", "JWT", "Locust", "JMeter", "Selenium", "Linux", "Angular", "React"] },
 ];
 
-export const alsoUsed =
-  "Angular, React, Python, Selenium, JMeter, Locust, OIDC / JWT, Linux. " +
-  "Learning offensive security on Hack The Box.";
+export const alsoUsed = "Offensive security on Hack The Box.";
 
 export const approach: { title: string; body: string }[] = [
   {
@@ -194,6 +197,7 @@ export const projects: Work[] = [
       { label: "ADRs", href: "https://github.com/karan-sss/project-infra/tree/main/docs/adr" },
     ],
     wide: true,
+    diagram: "platform",
   },
   {
     tag: "Personal project",
@@ -204,6 +208,7 @@ export const projects: Work[] = [
     results: ["15,000+ users", "Manual sign-ups down 95%", "Waiting list with auto-promotion"],
     tech: ["Node.js", "Discord", "Razorpay"],
     wide: true,
+    diagram: "esports",
   },
 ];
 
