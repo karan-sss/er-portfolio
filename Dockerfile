@@ -15,7 +15,7 @@ RUN npm run build
 # Official nginx image, made unprivileged here (the same edits
 # nginxinc/nginx-unprivileged applies). The official image gets rebuilt for
 # security fixes much sooner than the unprivileged variant.
-FROM nginx:stable-alpine3.24-slim@sha256:e9eaa7298465eab06d618c51556fdcf3fb5061f9ff40bd28ee898fbd7ee7f900
+FROM nginx:stable-alpine3.24-slim@sha256:2192246648c6f5e77d39051cc572201eca0eb006a4bad0347eeab4768415b682
 
 LABEL org.opencontainers.image.title="er-portfolio" \
       org.opencontainers.image.description="Karan's engineering portfolio" \
